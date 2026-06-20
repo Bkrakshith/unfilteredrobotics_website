@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#ff5c33;
+    --bg:#0c0c0e;
+    --surface:#16161a;
+    --surface2:#1d1d22;
+    --line:rgba(255,255,255,0.09);
+    --line2:rgba(255,255,255,0.06);
+    --ink:#f3f3f1;
+    --muted:#9a9aa3;
+    --faint:#65656d;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--accent);color:#0c0c0e;}
+  @keyframes ur-pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
+  @keyframes ur-marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden;">
+
+  <!-- ============ NAV ============ -->
+  <header style="position:sticky;top:0;z-index:60;background:rgba(12,12,14,0.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);">
+    <div style="max-width:1180px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:11px;cursor:pointer;">
+        <span style="width:13px;height:13px;background:var(--accent);display:block;flex:0 0 auto;"></span>
+        <span style="font-weight:700;font-size:16px;letter-spacing:-0.01em;">Unfiltered Robotics</span>
+      </div>
+      <nav style="display:flex;align-items:center;gap:28px;">
+        <span onClick="{{ goEpisodes }}" style="font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.04em;color:var(--muted);cursor:pointer;" style-hover="color:var(--ink)">Episodes</span>
+        <span onClick="{{ goGuest }}" style="font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.04em;color:var(--muted);cursor:pointer;" style-hover="color:var(--ink)">Be a guest</span>
+        <a href="https://bkrakshith.com" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.04em;color:var(--faint);text-decoration:none;" style-hover="color:var(--accent)">by Rakshith ↗</a>
+        <a href="#subscribe" style="display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#0c0c0e;font-weight:600;font-size:13px;padding:9px 16px;border-radius:6px;text-decoration:none;" style-hover="filter:brightness(1.08)">Listen ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main>
+
+    <!-- HERO -->
+    <section ref="{{ heroRef }}" style="position:relative;min-height:100vh;overflow:hidden;background:var(--bg);display:flex;align-items:center;">
+      <!-- L0 · glow + dot grid -->
+      <div style="position:absolute;inset:-12% -6%;z-index:0;pointer-events:none;will-change:transform;transform:translate3d(calc(var(--mx,0)*-14px), calc(var(--my,0)*-14px + var(--scroll,0)*0.30px), 0);background:radial-gradient(58% 52% at 64% 40%, rgba(255,92,51,0.16), transparent 62%), radial-gradient(circle at center, rgba(255,255,255,0.05) 1px, transparent 1px);background-size:100% 100%, 40px 40px;"></div>
+      <!-- L1 · ghost wordmark -->
+      <div style="position:absolute;left:-2%;top:13%;z-index:1;pointer-events:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:23vw;line-height:0.8;letter-spacing:-0.05em;color:rgba(255,255,255,0.028);white-space:nowrap;will-change:transform;transform:translate3d(calc(var(--mx,0)*-24px), calc(var(--scroll,0)*0.18px), 0);">ROBOTICS</div>
+      <!-- L2 · portrait -->
+      <div style="position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;justify-content:flex-end;align-items:flex-end;will-change:transform;transform:translate3d(calc(var(--mx,0)*18px), calc(var(--my,0)*11px + var(--scroll,0)*0.08px), 0);">
+        <img src="images/host-portrait.png" alt="Rakshith, host of Unfiltered Robotics" style="height:98%;max-height:96vh;width:auto;object-fit:contain;object-position:bottom;margin-right:5%;-webkit-mask-image:radial-gradient(76% 82% at 52% 40%, #000 56%, transparent 86%);mask-image:radial-gradient(76% 82% at 52% 40%, #000 56%, transparent 86%);"/>
+      </div>
+      <!-- L3 · legibility veil -->
+      <div style="position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(95deg, rgba(8,8,10,0.97) 0%, rgba(8,8,10,0.82) 30%, rgba(8,8,10,0.25) 52%, transparent 66%);"></div>
+      <!-- content -->
+      <div style="position:relative;z-index:5;max-width:1180px;margin:0 auto;padding:0 40px;width:100%;">
+        <div style="max-width:640px;will-change:transform;transform:translate3d(calc(var(--mx,0)*-6px), 0, 0);">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:30px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;animation:ur-pulse 2.4s ease-in-out infinite;"></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);">A robotics podcast, told straight</span>
+        </div>
+        <h1 style="font-size:clamp(52px,9vw,116px);line-height:0.94;font-weight:700;letter-spacing:-0.035em;margin:0 0 28px;max-width:14ch;">Unfiltered Robotics</h1>
+        <p style="font-size:clamp(18px,2.2vw,23px);line-height:1.55;color:var(--muted);max-width:58ch;margin:0 0 30px;">Legged robots, hobby builds, and the unglamorous side of hardware — the conversations that happen in Discord channels at midnight, not in the papers.</p>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint);margin-bottom:38px;">
+          <span>Est. 2026</span><span style="color:var(--line);">/</span><span>United Kingdom</span><span style="color:var(--line);">/</span><span>Audio + Video</span><span style="color:var(--line);">/</span><span>Long-form</span>
+        </div>
+
+        <sc-if value="{{ comingSoon }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
+          <div style="display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);"></span>Episode 01 lands soon
+          </div>
+          <span style="font-size:14.5px;color:var(--muted);">Subscribe and you'll know the moment it drops.</span>
+        </div>
+        </sc-if>
+        <sc-if value="{{ isLive }}">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
+          <span onClick="{{ goEpisodes }}" style="display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#0c0c0e;font-weight:600;font-size:14px;padding:12px 20px;border-radius:7px;cursor:pointer;" style-hover="filter:brightness(1.08)">Listen to the latest →</span>
+          <span style="font-size:14.5px;color:var(--muted);">New episodes every other week.</span>
+        </div>
+        </sc-if>
+
+        <!-- subscribe row -->
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;">
+          <a href="#subscribe" style="display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:11px 18px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--surface);" style-hover="border-color:var(--accent);color:var(--accent)"><span style="width:9px;height:9px;border-radius:50%;background:#1db954;display:block;"></span>Spotify</a>
+          <a href="#subscribe" style="display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:11px 18px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--surface);" style-hover="border-color:var(--accent);color:var(--accent)"><span style="width:9px;height:9px;border-radius:50%;background:#cf6ee9;display:block;"></span>Apple Podcasts</a>
+          <a href="#subscribe" style="display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:11px 18px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--surface);" style-hover="border-color:var(--accent);color:var(--accent)"><span style="width:9px;height:9px;border-radius:50%;background:#ff0033;display:block;"></span>YouTube</a>
+        </div>
+        </div>
+      </div>
+      <!-- L6 · telemetry chip -->
+      <div style="position:absolute;z-index:6;right:8%;top:20%;display:inline-flex;align-items:center;gap:8px;background:rgba(12,12,14,0.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);pointer-events:none;will-change:transform;transform:translate3d(calc(var(--mx,0)*42px), calc(var(--my,0)*34px), 0);"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);animation:ur-pulse 1.8s infinite;"></span>Rec · Ep 01</div>
+      <!-- scroll cue -->
+      <div style="position:absolute;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--faint);pointer-events:none;">Scroll<span style="font-size:14px;color:var(--accent);">↓</span></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="padding:84px 40px 96px;border-top:1px solid var(--line);">
+      <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.4fr);gap:64px;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;">[ 00 ] About the show</div>
+          <h2 style="font-size:clamp(30px,3.4vw,44px);line-height:1.05;font-weight:600;letter-spacing:-0.025em;margin:0;">The name is a promise.</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:22px;font-size:18px;line-height:1.65;color:var(--muted);">
+          <p style="margin:0;">Unfiltered Robotics is a long-form conversation about building machines that move through the real world — legged locomotion, sim-to-real, manipulation, and the hobby builds that never make it into a paper.</p>
+          <p style="margin:0;">Most robotics talk is polished for a conference stage or a funding round. This show is the other version: the failure modes, the duct tape, and the 2&nbsp;a.m. Discord message that actually solved the problem.</p>
+          <p style="margin:0;color:var(--ink);">It's for the people doing the work — working roboticists, hobbyists deep in a build, and founders shipping applied robotics.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT WE GET INTO -->
+    <section style="padding:0 40px 100px;">
+      <div style="max-width:1180px;margin:0 auto;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--faint);margin-bottom:34px;border-top:1px solid var(--line);padding-top:34px;">What we get into</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+          <div style="padding:32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:14px;">01</div>
+            <div style="font-size:19px;font-weight:600;margin-bottom:8px;">Legged locomotion</div>
+            <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted);">Quadrupeds, bipeds, and why walking is still genuinely hard.</p>
+          </div>
+          <div style="padding:32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:14px;">02</div>
+            <div style="font-size:19px;font-weight:600;margin-bottom:8px;">Sim-to-real</div>
+            <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted);">What survives the jump from a clean simulation to a real motor.</p>
+          </div>
+          <div style="padding:32px;border-bottom:1px solid var(--line);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:14px;">03</div>
+            <div style="font-size:19px;font-weight:600;margin-bottom:8px;">Manipulation</div>
+            <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted);">Grippers, grasping, and the long tail of "just pick up the thing."</p>
+          </div>
+          <div style="padding:32px;border-right:1px solid var(--line);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:14px;">04</div>
+            <div style="font-size:19px;font-weight:600;margin-bottom:8px;">Garage builds</div>
+            <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted);">Hobby robots and hacked hardware. No budget, no PR team.</p>
+          </div>
+          <div style="padding:32px;border-right:1px solid var(--line);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:14px;">05</div>
+            <div style="font-size:19px;font-weight:600;margin-bottom:8px;">When it broke</div>
+            <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted);">The failure modes nobody publishes, told by the people who lived them.</p>
+          </div>
+          <div style="padding:32px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:14px;">06</div>
+            <div style="font-size:19px;font-weight:600;margin-bottom:8px;">Applied robotics</div>
+            <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--muted);">Founders shipping real machines into the messy, real world.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BE A GUEST BAND -->
+    <section style="padding:0 40px 100px;">
+      <div style="max-width:1180px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(36px,5vw,64px);position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:radial-gradient(120% 140% at 100% 0%, rgba(255,92,51,0.13), transparent 55%);pointer-events:none;"></div>
+        <div style="position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center;">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;">[ Be a guest ]</div>
+            <h2 style="font-size:clamp(30px,3.6vw,46px);line-height:1.04;font-weight:600;letter-spacing:-0.025em;margin:0 0 18px;">Come on the show.</h2>
+            <p style="margin:0;font-size:17.5px;line-height:1.6;color:var(--muted);max-width:48ch;">Building something real in legged or applied robotics? If you'll talk about the parts that usually stay off the record, pitch yourself. We record remote, audio and video, about an hour.</p>
+          </div>
+          <div style="display:flex;justify-content:flex-start;">
+            <span onClick="{{ goGuest }}" style="display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#0c0c0e;font-weight:600;font-size:15px;padding:15px 26px;border-radius:9px;cursor:pointer;" style-hover="filter:brightness(1.08)">Pitch yourself →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOST -->
+    <section style="padding:0 40px 104px;">
+      <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:flex-start;">
+        <img src="images/rakshith.png" alt="Rakshith" style="width:148px;height:148px;border-radius:14px;border:1px solid var(--line);object-fit:cover;object-position:58% 30%;background:#141418;flex:0 0 auto;"/>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--faint);margin-bottom:16px;">The host</div>
+          <p style="margin:0 0 18px;font-size:19px;line-height:1.6;color:var(--ink);max-width:62ch;">Hosted by <strong style="font-weight:600;">Rakshith</strong>. He builds intelligence into machines — from humanoid robots to PodCut and GoBox — and started this show for the conversations he wanted to be in.</p>
+          <a href="https://bkrakshith.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:10px 16px;text-decoration:none;color:var(--ink);font-size:14px;font-family:'JetBrains Mono',monospace;" style-hover="border-color:var(--accent);color:var(--accent)">More about Rakshith → bkrakshith.com ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </sc-if>
+
+  <!-- ============ EPISODES ============ -->
+  <sc-if value="{{ isEpisodes }}">
+  <main>
+    <section style="padding:96px 40px 56px;">
+      <div style="max-width:1180px;margin:0 auto;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;">[ Episodes ]</div>
+        <sc-if value="{{ comingSoon }}" hint-placeholder-val="{{ true }}">
+        <h1 style="font-size:clamp(40px,6vw,76px);line-height:0.98;font-weight:700;letter-spacing:-0.03em;margin:0 0 24px;max-width:16ch;">The catalogue starts here.</h1>
+        <p style="font-size:19px;line-height:1.6;color:var(--muted);max-width:56ch;margin:0;">No episodes yet — just a lineup forming. When episodes drop they'll live on this page, newest first, each with the guest, the topic, and where to listen.</p>
+        </sc-if>
+        <sc-if value="{{ isLive }}">
+        <h1 style="font-size:clamp(40px,6vw,76px);line-height:0.98;font-weight:700;letter-spacing:-0.03em;margin:0 0 24px;max-width:16ch;">Every episode.</h1>
+        <p style="font-size:19px;line-height:1.6;color:var(--muted);max-width:56ch;margin:0;">Newest first. Each conversation runs about an hour, in audio and video.</p>
+        </sc-if>
+      </div>
+    </section>
+
+    <!-- reserved trailer feature -->
+    <section style="padding:0 40px 64px;">
+      <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:stretch;">
+        <div style="position:relative;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:repeating-linear-gradient(45deg,#141418,#141418 12px,#1a1a1f 12px,#1a1a1f 24px);display:flex;align-items:center;justify-content:center;">
+          <div style="position:absolute;top:16px;left:16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);">Cover art</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:var(--muted);text-align:center;">[ SHOW ARTWORK ]</div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--faint);margin-bottom:12px;">Up next</div>
+          <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;margin-bottom:10px;">Episode 01 — coming soon</div>
+          <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:var(--muted);">Subscribe now and the first episode shows up wherever you already listen.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="#subscribe" style="border:1px solid var(--line);border-radius:8px;padding:9px 15px;text-decoration:none;color:var(--ink);font-size:13.5px;" style-hover="border-color:var(--accent);color:var(--accent)">Spotify</a>
+            <a href="#subscribe" style="border:1px solid var(--line);border-radius:8px;padding:9px 15px;text-decoration:none;color:var(--ink);font-size:13.5px;" style-hover="border-color:var(--accent);color:var(--accent)">Apple Podcasts</a>
+            <a href="#subscribe" style="border:1px solid var(--line);border-radius:8px;padding:9px 15px;text-decoration:none;color:var(--ink);font-size:13.5px;" style-hover="border-color:var(--accent);color:var(--accent)">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- lineup forming list -->
+    <section style="padding:0 40px 104px;">
+      <div style="max-width:1180px;margin:0 auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;margin-bottom:6px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint);">Lineup forming</span>
+          <span onClick="{{ goGuest }}" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);cursor:pointer;" style-hover="filter:brightness(1.1)">Want a slot? →</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line2);">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--faint);width:48px;flex:0 0 auto;">EP 01</span>
+          <div style="width:56px;height:56px;border-radius:9px;border:1px solid var(--line);background:var(--surface);flex:0 0 auto;"></div>
+          <div><div style="font-size:16px;font-weight:600;color:var(--muted);">Guest TBA</div><div style="font-size:13.5px;color:var(--faint);margin-top:3px;">Topic to be announced</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line2);">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--faint);width:48px;flex:0 0 auto;">EP 02</span>
+          <div style="width:56px;height:56px;border-radius:9px;border:1px solid var(--line);background:var(--surface);flex:0 0 auto;"></div>
+          <div><div style="font-size:16px;font-weight:600;color:var(--muted);">Guest TBA</div><div style="font-size:13.5px;color:var(--faint);margin-top:3px;">Topic to be announced</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line2);">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--faint);width:48px;flex:0 0 auto;">EP 03</span>
+          <div style="width:56px;height:56px;border-radius:9px;border:1px solid var(--line);background:var(--surface);flex:0 0 auto;"></div>
+          <div><div style="font-size:16px;font-weight:600;color:var(--muted);">Guest TBA</div><div style="font-size:13.5px;color:var(--faint);margin-top:3px;">Topic to be announced</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ============ BE A GUEST ============ -->
+  <sc-if value="{{ isGuest }}">
+  <main>
+    <section style="padding:96px 40px 48px;">
+      <div style="max-width:1180px;margin:0 auto;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;">[ Be a guest ]</div>
+        <h1 style="font-size:clamp(40px,6vw,76px);line-height:0.98;font-weight:700;letter-spacing:-0.03em;margin:0 0 24px;max-width:15ch;">Come on Unfiltered Robotics.</h1>
+        <p style="font-size:19px;line-height:1.6;color:var(--muted);max-width:58ch;margin:0;">If you're building something real and you'll talk about the parts that usually stay off the record, pitch yourself. Read this, then fill in the form.</p>
+      </div>
+    </section>
+
+    <section style="padding:0 40px 104px;">
+      <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:flex-start;">
+
+        <!-- left: who / expect -->
+        <div style="display:flex;flex-direction:column;gap:36px;">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint);margin-bottom:16px;border-top:1px solid var(--line);padding-top:18px;">Who we're looking for</div>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;">
+              <li style="display:flex;gap:12px;font-size:15.5px;line-height:1.5;color:var(--muted);"><span style="color:var(--accent);font-family:'JetBrains Mono',monospace;">→</span>Working roboticists deep in a hard problem.</li>
+              <li style="display:flex;gap:12px;font-size:15.5px;line-height:1.5;color:var(--muted);"><span style="color:var(--accent);font-family:'JetBrains Mono',monospace;">→</span>Hobbyists mid-build with something to show.</li>
+              <li style="display:flex;gap:12px;font-size:15.5px;line-height:1.5;color:var(--muted);"><span style="color:var(--accent);font-family:'JetBrains Mono',monospace;">→</span>Founders shipping legged or applied robotics.</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint);margin-bottom:16px;border-top:1px solid var(--line);padding-top:18px;">What to expect</div>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;">
+              <li style="display:flex;gap:12px;font-size:15.5px;line-height:1.5;color:var(--muted);"><span style="color:var(--accent);font-family:'JetBrains Mono',monospace;">·</span>~1 hour, recorded remote.</li>
+              <li style="display:flex;gap:12px;font-size:15.5px;line-height:1.5;color:var(--muted);"><span style="color:var(--accent);font-family:'JetBrains Mono',monospace;">·</span>Audio and video — we publish both.</li>
+              <li style="display:flex;gap:12px;font-size:15.5px;line-height:1.5;color:var(--muted);"><span style="color:var(--accent);font-family:'JetBrains Mono',monospace;">·</span>A real conversation, not a sales pitch.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- right: form / thank-you -->
+        <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(28px,3.5vw,40px);">
+          <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:24px 0;">
+              <div style="width:48px;height:48px;border-radius:50%;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:22px;">✓</div>
+              <h3 style="margin:0;font-size:26px;font-weight:600;letter-spacing:-0.02em;">Almost there, {{ submitName }}.</h3>
+              <p style="margin:0;font-size:15.5px;line-height:1.6;color:var(--muted);max-width:44ch;">Your email app should have opened with the pitch filled in — just hit send and it reaches Rakshith. No email client? Write to <a href="{{ hostMailto }}" style="color:var(--accent);text-decoration:none;">{{ hostEmail }}</a>.</p>
+              <span onClick="{{ resetForm }}" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);cursor:pointer;" style-hover="filter:brightness(1.1)">← Submit another</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+          <form key="{{ formKey }}" onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:20px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint);">Pitch yourself</div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <label style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">Name</label>
+              <input onChange="{{ onName }}" type="text" placeholder="Your name" style="background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:13px 15px;color:var(--ink);font-size:15px;font-family:'Space Grotesk',sans-serif;outline:none;" style-focus="border-color:var(--accent)"/>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <label style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">Email</label>
+              <input onChange="{{ onEmail }}" type="email" placeholder="you@domain.com" style="background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:13px 15px;color:var(--ink);font-size:15px;font-family:'Space Grotesk',sans-serif;outline:none;" style-focus="border-color:var(--accent)"/>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <label style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">What you build</label>
+              <input onChange="{{ onBuild }}" type="text" placeholder="One line — the robot, the project, the company" style="background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:13px 15px;color:var(--ink);font-size:15px;font-family:'Space Grotesk',sans-serif;outline:none;" style-focus="border-color:var(--accent)"/>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <label style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">Links</label>
+              <input onChange="{{ onLinks }}" type="text" placeholder="Site, GitHub, X — whatever shows the work" style="background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:13px 15px;color:var(--ink);font-size:15px;font-family:'Space Grotesk',sans-serif;outline:none;" style-focus="border-color:var(--accent)"/>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <label style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">What you'd want to talk about</label>
+              <textarea onChange="{{ onTopic }}" rows="4" placeholder="The off-the-record version — what's hard, what broke, what you wish people knew." style="background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:13px 15px;color:var(--ink);font-size:15px;font-family:'Space Grotesk',sans-serif;outline:none;resize:vertical;" style-focus="border-color:var(--accent)"></textarea>
+            </div>
+            <button type="submit" style="margin-top:4px;background:var(--accent);color:#0c0c0e;font-weight:600;font-size:15px;font-family:'Space Grotesk',sans-serif;border:none;border-radius:9px;padding:15px;cursor:pointer;" style-hover="filter:brightness(1.08)">Pitch yourself →</button>
+            <p style="margin:0;font-size:12.5px;color:var(--faint);text-align:center;">No spam. This goes straight to Rakshith.</p>
+          </form>
+          </sc-if>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="subscribe" style="border-top:1px solid var(--line);background:var(--surface);">
+    <div style="max-width:1180px;margin:0 auto;padding:72px 40px 40px;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;">Subscribe everywhere</div>
+      <h2 style="font-size:clamp(28px,3.4vw,42px);line-height:1.05;font-weight:600;letter-spacing:-0.025em;margin:0 0 28px;max-width:18ch;">Follow the show wherever you listen.</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px;">
+        <a href="https://open.spotify.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:12px 18px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--bg);" style-hover="border-color:var(--accent);color:var(--accent)"><span style="width:9px;height:9px;border-radius:50%;background:#1db954;"></span>Spotify</a>
+        <a href="https://podcasts.apple.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:12px 18px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--bg);" style-hover="border-color:var(--accent);color:var(--accent)"><span style="width:9px;height:9px;border-radius:50%;background:#cf6ee9;"></span>Apple Podcasts</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:12px 18px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--bg);" style-hover="border-color:var(--accent);color:var(--accent)"><span style="width:9px;height:9px;border-radius:50%;background:#ff0033;"></span>YouTube</a>
+        <a href="#subscribe" style="display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;padding:12px 18px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--bg);" style-hover="border-color:var(--accent);color:var(--accent)"><span style="width:9px;height:9px;border-radius:50%;background:var(--faint);"></span>RSS</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:28px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);">
+        <span>Unfiltered Robotics · © 2026</span>
+        <a href="https://bkrakshith.com" target="_blank" rel="noopener" style="color:var(--faint);text-decoration:none;" style-hover="color:var(--accent)">A show by Rakshith · bkrakshith.com ↗</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#ff3f0f&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;comingSoon&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;surfaceTone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;cool-charcoal&quot;,&quot;options&quot;:[&quot;true-black&quot;,&quot;cool-charcoal&quot;,&quot;warm-charcoal&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { page: 'home', form: {}, submitted: false, formKey: 0 };
+  heroRef = React.createRef();
+
+  componentDidMount() { this.applyTheme(); this.initParallax(); }
+  componentDidUpdate() { this.applyTheme(); }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('mousemove', this._onMove);
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+
+  initParallax() {
+    this._mx = 0; this._my = 0; this._tx = 0; this._ty = 0; this._raf = null;
+    const set = (k, v) => { const el = this.heroRef.current; if (el) el.style.setProperty(k, v); };
+    this._onScroll = () => set('--scroll', String(window.scrollY || window.pageYOffset || 0));
+    this._tick = () => {
+      this._raf = null;
+      this._mx += (this._tx - this._mx) * 0.12;
+      this._my += (this._ty - this._my) * 0.12;
+      set('--mx', this._mx.toFixed(4));
+      set('--my', this._my.toFixed(4));
+      if (Math.abs(this._tx - this._mx) > 0.0008 || Math.abs(this._ty - this._my) > 0.0008) {
+        this._raf = requestAnimationFrame(this._tick);
+      }
+    };
+    this._onMove = (e) => {
+      const w = window.innerWidth || 1, h = window.innerHeight || 1;
+      this._tx = (e.clientX / w - 0.5) * 2;
+      this._ty = (e.clientY / h - 0.5) * 2;
+      if (!this._raf) this._raf = requestAnimationFrame(this._tick);
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('mousemove', this._onMove, { passive: true });
+    this._onScroll();
+  }
+
+  applyTheme() {
+    const root = document.documentElement;
+    if (this.props.accentColor) root.style.setProperty('--accent', this.props.accentColor);
+    const map = {
+      'true-black': ['#000000', '#101012'],
+      'cool-charcoal': ['#0c0c0e', '#16161a'],
+      'warm-charcoal': ['#100e0c', '#1a1714'],
+    };
+    const t = map[this.props.surfaceTone] || map['cool-charcoal'];
+    root.style.setProperty('--bg', t[0]);
+    root.style.setProperty('--surface', t[1]);
+  }
+
+  go(page) {
+    this.setState({ page });
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+  }
+
+  set(key) {
+    return (e) => {
+      const v = e.target.value;
+      this.setState((s) => ({ form: { ...s.form, [key]: v } }));
+    };
+  }
+
+  renderVals() {
+    const p = this.state.page;
+    const live = this.props.comingSoon === false;
+    const hostEmail = 'rakshith' + '@' + 'bkrakshith.com';
+    return {
+      heroRef: this.heroRef,
+      hostEmail: hostEmail,
+      hostMailto: 'mailto:' + hostEmail,
+      isHome: p === 'home',
+      isEpisodes: p === 'episodes',
+      isGuest: p === 'guest',
+      comingSoon: !live,
+      isLive: live,
+      goHome: () => this.go('home'),
+      goEpisodes: () => this.go('episodes'),
+      goGuest: () => this.go('guest'),
+      onName: this.set('name'),
+      onEmail: this.set('email'),
+      onBuild: this.set('build'),
+      onLinks: this.set('links'),
+      onTopic: this.set('topic'),
+      submitName: this.state.form.name || 'there',
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      formKey: this.state.formKey,
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const f = this.state.form || {};
+        const subject = 'Unfiltered Robotics — guest pitch' + (f.name ? ' from ' + f.name : '');
+        const body =
+          'Name: ' + (f.name || '') + '\n' +
+          'Email: ' + (f.email || '') + '\n' +
+          'What they build: ' + (f.build || '') + '\n' +
+          'Links: ' + (f.links || '') + '\n\n' +
+          'Wants to talk about:\n' + (f.topic || '');
+        const href = 'mailto:rakshith@bkrakshith.com?subject=' +
+          encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        try { window.location.href = href; } catch (_) {}
+        this.setState({ submitted: true });
+        try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (_) {}
+      },
+      resetForm: () => this.setState((s) => ({ submitted: false, form: {}, formKey: s.formKey + 1 })),
+    };
+  }
+}
+</script>
+</body>
+</html>

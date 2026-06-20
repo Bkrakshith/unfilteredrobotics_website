@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unfiltered Robotics — wireframe</title>
+<style>
+  :root{
+    --bg:#ffffff;--ink:#18181b;--muted:#71717a;--faint:#a1a1aa;
+    --line:#d4d4d8;--fill:#f4f4f5;--fill2:#fafafa;
+    --note:#1d4ed8;--note-bg:#eff6ff;--note-line:#bfdbfe;
+    --decide:#b45309;--decide-bg:#fffbeb;--decide-line:#fde68a;
+    --feat:#6d28d9;--feat-bg:#f5f3ff;--feat-line:#ddd6fe;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--fill2);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 20px 80px;}
+  .intro{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:20px 22px;margin-bottom:28px;}
+  .intro h1{font-size:18px;margin:0 0 6px;}
+  .intro p{margin:0;color:var(--muted);font-size:14px;max-width:74ch;}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;}
+  .key{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);}
+  .swatch{width:14px;height:14px;border-radius:3px;border:1px solid var(--line);}
+  .sw-box{background:var(--fill);}.sw-note{background:var(--note-bg);border-color:var(--note-line);}
+  .sw-dec{background:var(--decide-bg);border-color:var(--decide-line);}.sw-feat{background:var(--feat-bg);border-color:var(--feat-line);}
+  .frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.04);}
+  .chrome{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--fill);border-bottom:1px solid var(--line);}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .url{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px 10px;}
+  .sec{padding:30px 34px;border-bottom:1px dashed var(--line);position:relative;}
+  .sec:last-child{border-bottom:none;}
+  .tag{position:absolute;top:12px;right:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+  .bar{height:11px;border-radius:3px;background:var(--fill);}
+  .bars > div{margin-top:8px;}
+  .h1ph{font-size:30px;font-weight:800;line-height:1.15;margin:0 0 12px;max-width:18ch;letter-spacing:-.02em;}
+  .subph{font-size:15px;color:var(--muted);max-width:60ch;margin:0;}
+  .flag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--decide);background:var(--decide-bg);border:1px solid var(--decide-line);border-radius:4px;padding:1px 6px;vertical-align:middle;margin-left:8px;}
+  .imgbox{border:1px dashed var(--line);border-radius:8px;background:repeating-linear-gradient(45deg,#fafafa,#fafafa 9px,#f1f1f3 9px,#f1f1f3 18px);display:flex;align-items:center;justify-content:center;color:var(--faint);font-family:var(--mono);font-size:11px;text-align:center;padding:10px;}
+  .navmock{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 34px;border-bottom:1px dashed var(--line);}
+  .wordmark{font-weight:800;font-size:15px;letter-spacing:-.01em;}
+  .navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center;}
+  .navlinks .host{color:var(--feat);font-weight:600;}
+  .navlinks .btn-sm{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:7px;padding:6px 12px;font-size:12px;}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--bg);}
+  .chip.solid{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .feature{border:1px solid var(--feat-line);background:var(--feat-bg);border-radius:9px;padding:18px;}
+  .player{border:1px dashed var(--feat-line);border-radius:8px;background:#fff;min-height:104px;display:flex;align-items:center;justify-content:center;color:var(--feat);font-family:var(--mono);font-size:11px;margin-top:12px;}
+  .ep{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--fill);}
+  .ep:last-child{border-bottom:none;}
+  .ep .num{font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap;padding-top:2px;}
+  .ep .art{width:64px;height:64px;border-radius:8px;background:var(--fill);border:1px solid var(--line);flex:0 0 auto;}
+  .ep .t{font-weight:600;font-size:14px;}
+  .ep .d{font-size:13px;color:var(--muted);margin-top:3px;}
+  .ep .meta{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:5px;}
+  .btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:11px 18px;font-size:13px;display:inline-flex;}
+  .annwrap{border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;overflow:hidden;}
+  .note,.decide{font-size:13px;padding:13px 16px;border-left:3px solid;}
+  .note{background:var(--note-bg);border-color:var(--note);color:#1e3a8a;}
+  .decide{background:var(--decide-bg);border-color:var(--decide);color:#7c2d12;}
+  .note b,.decide b{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;display:inline-block;margin-right:6px;}
+  .block{margin-bottom:30px;}
+  .block .frame{border-radius:10px 10px 0 0;border-bottom:none;}
+  .footmock{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);}
+  @media (max-width:680px){.sec{padding:24px 18px;}.navmock{padding:14px 18px;}.h1ph{font-size:24px;}.tag{position:static;display:block;margin-bottom:10px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="intro">
+    <h1>Unfiltered Robotics — structural wireframe (v1)</h1>
+    <p>The podcast's own site, a sibling property to bkrakshith.com, not a section of it. Low-fidelity on purpose: this is about section order and what each block does, not type, colour, or final copy. A podcast site has two primary jobs, listen/subscribe and recruit guests, with episode discovery in between, so the structure is built around those. Blue blocks explain a choice. Amber blocks are decisions for you to confirm before we build.</p>
+    <div class="legend">
+      <span class="key"><span class="swatch sw-box"></span>placeholder content</span>
+      <span class="key"><span class="swatch sw-feat"></span>primary action (listen / be a guest)</span>
+      <span class="key"><span class="swatch sw-note"></span>rationale</span>
+      <span class="key"><span class="swatch sw-dec"></span>decision to confirm</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="block">
+    <div class="frame">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">unfilteredrobotics.com</span></div>
+      <div class="navmock">
+        <span class="wordmark">Unfiltered Robotics</span>
+        <span class="navlinks">
+          <span>Episodes</span><span>About</span><span>Be a guest</span>
+          <span class="host">by Rakshith ↗</span>
+          <span class="btn-sm">Listen ↗</span>
+        </span>
+      </div>
+    </div>
+    <div class="annwrap">
+      <div class="note"><b>Note</b>Show-brand nav, not a personal one. The wordmark is the show, with a small "by Rakshith ↗" linking back to bkrakshith.com. The persistent Listen button is the one action that should never be more than a click away.</div>
+    </div>
+  </div>
+
+  <!-- 01 HERO -->
+  <div class="block">
+    <div class="frame">
+      <div class="sec">
+        <span class="tag">01 · Hero</span>
+        <div class="eyebrow">A podcast on robotics, told straight</div>
+        <p class="h1ph">Unfiltered Robotics<span class="flag">show logo / wordmark</span></p>
+        <p class="subph">Legged robots, hobby builds, and the unglamorous side of hardware. The conversations that happen in Discord channels at midnight, not in papers. <span style="color:var(--faint)">[placeholder tagline]</span></p>
+        <div class="chips">
+          <span class="chip solid">Spotify</span><span class="chip">Apple Podcasts</span><span class="chip">YouTube</span><span class="chip">RSS</span>
+        </div>
+      </div>
+    </div>
+    <div class="annwrap">
+      <div class="note"><b>Note</b>The hero leads with the show name and the one-line promise, then the subscribe-everywhere row. This can be bolder and darker than bkrakshith.com, since it's a media brand, while keeping the same family of restraint so the two feel related.</div>
+      <div class="decide"><b>Decide</b>Which platforms is it actually on (Spotify, Apple, YouTube, others)? Is there a video version, or audio only? And is there show artwork or a wordmark to drop in here?</div>
+    </div>
+  </div>
+
+  <!-- 02 LATEST EPISODE -->
+  <div class="block">
+    <div class="frame">
+      <div class="sec">
+        <span class="tag">02 · Latest episode</span>
+        <div class="eyebrow">Freshest content, up top</div>
+        <div class="feature">
+          <div style="font-family:var(--mono);font-size:11px;color:var(--feat);">EP 00 · 00 min</div>
+          <div style="font-weight:700;font-size:17px;margin:6px 0 4px;">Episode title goes here</div>
+          <div class="subph" style="color:#6b21a8;">With [guest name], on [what they build]. One or two lines on why this conversation is worth an hour.</div>
+          <div class="player">Spotify / YouTube embed (platform player)</div>
+        </div>
+      </div>
+    </div>
+    <div class="annwrap">
+      <div class="note"><b>Note</b>One featured slot for the newest episode, using the platform's own embed rather than a custom player, so playback, downloads, and subscribe all work without you maintaining anything.</div>
+      <div class="decide"><b>Decide</b>How many episodes exist at launch? If you're launching with none or just a trailer, this becomes "Episode 01 lands [date]" plus a trailer, the same reserved-space approach we used on bkrakshith.com.</div>
+    </div>
+  </div>
+
+  <!-- 03 ABOUT THE SHOW -->
+  <div class="block">
+    <div class="frame">
+      <div class="sec">
+        <span class="tag">03 · About the show</span>
+        <div class="eyebrow">The unfiltered promise, and who it's for</div>
+        <p class="subph" style="color:var(--ink);font-size:14px;margin-bottom:10px;">Two or three short paragraphs: what the show covers (legged robots, sim-to-real, hobby builds, the parts of hardware that don't make it into papers), the honest register the name promises, and who it's for, working roboticists, hobbyists deep in a build, founders in applied robotics.</p>
+        <div class="bars"><div class="bar" style="width:96%"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:70%"></div></div>
+      </div>
+    </div>
+    <div class="annwrap">
+      <div class="note"><b>Note</b>The positioning block. It earns the name by being candid about what the show is and isn't, and names the audience so the right listeners and guests recognise themselves.</div>
+    </div>
+  </div>
+
+  <!-- 04 EPISODES -->
+  <div class="block">
+    <div class="frame">
+      <div class="sec">
+        <span class="tag">04 · Episodes</span>
+        <div class="eyebrow">Newest first</div>
+        <div class="ep"><div class="art"></div><div><div class="t">Episode title</div><div class="d">With [guest], on [topic]. One-line hook.</div><div class="meta">EP 03 · 00 min · listen ↗</div></div></div>
+        <div class="ep"><div class="art"></div><div><div class="t">Episode title</div><div class="d">With [guest], on [topic]. One-line hook.</div><div class="meta">EP 02 · 00 min · listen ↗</div></div></div>
+        <div class="ep"><div class="art"></div><div><div class="t">Episode title</div><div class="d">With [guest], on [topic]. One-line hook.</div><div class="meta">EP 01 · 00 min · listen ↗</div></div></div>
+        <div style="margin-top:14px;"><span class="chip">All episodes →</span></div>
+      </div>
+    </div>
+    <div class="annwrap">
+      <div class="note"><b>Note</b>A clean list, newest first, each with number, guest, hook, and a listen link. Recent few here, with an "all episodes" link once the back catalogue grows.</div>
+      <div class="decide"><b>Decide</b>Do episodes get their own pages on this site (show notes, links, transcript), or does each "listen" link jump straight to the platform? That choice decides whether this is a single page or a small multi-page site.</div>
+    </div>
+  </div>
+
+  <!-- 05 BE A GUEST -->
+  <div class="block">
+    <div class="frame">
+      <div class="sec">
+        <span class="tag">05 · Be a guest</span>
+        <div class="eyebrow">The conversion bkrakshith.com points at</div>
+        <div class="feature">
+          <div style="font-weight:700;font-size:19px;margin-bottom:6px;">Come on the show</div>
+          <p class="subph" style="color:#6b21a8;margin-bottom:14px;">Working roboticists, hobbyists deep in a build, founders in legged or applied robotics. If you're building something real and want to talk about the parts that usually stay off the record, pitch yourself.</p>
+          <span class="btn">Pitch yourself as a guest →</span>
+        </div>
+      </div>
+    </div>
+    <div class="annwrap">
+      <div class="note"><b>Note</b>This is the high-leverage block. Your personal site's call to action funnels guest interest here, so it needs to be prominent and specific about who the show wants and what a guest is signing up for.</div>
+      <div class="decide"><b>Decide</b>How do people pitch: a short form on the page, a plain email, or a scheduling link? A lightweight form usually converts best, but it needs somewhere to send submissions.</div>
+    </div>
+  </div>
+
+  <!-- 06 THE HOST -->
+  <div class="block">
+    <div class="frame">
+      <div class="sec">
+        <span class="tag">06 · The host</span>
+        <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;">
+          <div class="imgbox" style="width:96px;height:96px;flex:0 0 auto;">host photo<br>(optional)</div>
+          <div style="flex:1 1 320px;">
+            <p class="subph" style="color:var(--ink);font-size:14px;">Two or three lines: Rakshith builds intelligence into machines, from humanoid robots to PodCut and GoBox. He started this show for the conversations he wanted to have. Then a link out.</p>
+            <div style="margin-top:10px;"><span class="chip">More about Rakshith → bkrakshith.com</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="annwrap">
+      <div class="note"><b>Note</b>Short by design. The full story lives on bkrakshith.com, so this is just enough to establish credibility and then send people there. Keeps the two properties cross-linked without duplicating the bio.</div>
+    </div>
+  </div>
+
+  <!-- 07 FOOTER -->
+  <div class="block">
+    <div class="frame">
+      <div class="sec" style="background:var(--fill2);">
+        <span class="tag">07 · Footer / subscribe</span>
+        <div class="eyebrow">Everywhere to follow</div>
+        <div class="chips" style="margin-top:0;">
+          <span class="chip">Spotify</span><span class="chip">Apple Podcasts</span><span class="chip">YouTube</span><span class="chip">RSS</span><span class="chip">Discord?</span><span class="chip">Newsletter?</span>
+        </div>
+        <div class="footmock" style="margin-top:18px;">
+          <span>Unfiltered Robotics · © 2026</span>
+          <span>A show by Rakshith Bangalore · bkrakshith.com ↗</span>
+        </div>
+      </div>
+    </div>
+    <div class="annwrap">
+      <div class="decide"><b>Decide</b>Two optional, on-brand modules to confirm or cut: a Discord/community link (the show's whole premise is the midnight-Discord conversation, so a real community could fit), and a newsletter signup. Include either only if you'll actually run it.</div>
+    </div>
+  </div>
+
+  <!-- OMITTED -->
+  <div class="block">
+    <div class="annwrap" style="border-top:1px solid var(--line);border-radius:10px;">
+      <div class="note"><b>Deliberately lean at launch</b>No long host biography (it lives on bkrakshith.com), no merch, no sponsor kit or media-pack page yet. Those are all easy to add once the show has episodes and an audience, and premature now. Flagging so their absence reads as a choice.</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
